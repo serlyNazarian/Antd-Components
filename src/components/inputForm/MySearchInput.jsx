@@ -2,8 +2,8 @@ import { forwardRef, useImperativeHandle, useState } from 'react';
 import InputText from './InputText';
 import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import UtilString from '../../utils/UtilString';
-import MyLucideIcon from '../myIcon/MyLucideIcon';
+import MyLucideIcon from '../icon/MyLucideIcon';
+import { UtilString } from '../../utils/UtilString';
 
 const SearchInput = forwardRef(({ ...otherProps }, ref) => {
   const { t } = useTranslation();

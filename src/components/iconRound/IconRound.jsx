@@ -1,6 +1,7 @@
 import { Avatar, Image } from 'antd';
+import { FileImage } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import { UtilString } from '../../utils/UtilString';
-import { FileImageOutlined } from '@ant-design/icons';
 import { getBaseURLShowImage } from '../../utils/UrlHelper';
 
 const IconRound = ({
@@ -32,7 +33,7 @@ const IconRound = ({
           <Image preview={false} src={iconSrc} style={{ minWidth: width }} />
         ) : null
       }
-      icon={!isText && !iconSrc ? <FileImageOutlined /> : null}
+      icon={!isText && !iconSrc ? <MyLucideIcon icon={FileImage} /> : null}
     >
       {isText ? UtilString.getAvatarName(name) : null}
     </Avatar>

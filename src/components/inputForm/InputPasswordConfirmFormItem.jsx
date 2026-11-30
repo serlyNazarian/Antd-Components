@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Input } from 'antd';
+import { Lock } from 'lucide-react';
 import FormItem from '../form/FormItem';
-import { LockOutlined } from '@ant-design/icons';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
@@ -13,7 +14,7 @@ const InputPasswordConfirmFormItem = ({
   hidden = false,
   required = true,
   allowClear = true,
-  prefix = <LockOutlined />,
+  prefix = <MyLucideIcon icon={Lock} />,
   className = UtilString.EMPTY_STRING,
   classNameInput = UtilString.EMPTY_STRING,
 }) => {

@@ -46,7 +46,7 @@ export { default as MyDrawer } from './drawer/MyDrawer';
 export { default as MyDrawerButtons } from './drawer/MyDrawerButtons';
 export { default as MyDrawerFilter } from './drawer/MyDrawerFilter';
 
-export { default as EditPageFormCard } from './editPageFormCard/EditPageFormCard';
+export { default as EditPageFormCard } from './form/EditPageFormCard';
 
 export { default as MyDropDown } from './dropdown/MyDropDown';
 

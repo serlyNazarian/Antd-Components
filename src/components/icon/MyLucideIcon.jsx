@@ -7,7 +7,12 @@ const MyLucideIcon = memo(
   ) {
     return (
       <span ref={ref} className="anticon" onClick={onClick}>
-        <Icon size={size} strokeWidth={strokeWidth} {...otherProps} />
+        <Icon
+          aria-hidden="true"
+          size={size}
+          strokeWidth={strokeWidth}
+          {...otherProps}
+        />
       </span>
     );
   })

@@ -1,12 +1,14 @@
-import Div from '../div/Div';
+import { LoaderCircle } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import { UtilString } from '../../utils/UtilString';
-import { LoadingOutlined } from '@ant-design/icons';
 
 const LoadingIconApp = ({ size, className = UtilString.EMPTY_STRING }) => {
   return (
-    <Div>
-      <LoadingOutlined style={{ fontSize: size }} className={className} />
-    </Div>
+    <MyLucideIcon
+      icon={LoaderCircle}
+      size={size ?? '1em'}
+      className={`loading_icon_spin ${className}`.trim()}
+    />
   );
 };
 

@@ -1,5 +1,4 @@
 import { cloneElement, memo } from 'react';
-import Icon from '@ant-design/icons';
 
 const MyIcon = ({
   icon,
@@ -11,18 +10,9 @@ const MyIcon = ({
   ...otherProps
 }) => {
   return (
-    <Icon
-      style={style}
-      component={() =>
-        cloneElement(icon, {
-          size: size,
-          rotate: rotate,
-          color: color,
-          ...otherProps,
-        })
-      }
-      onClick={onClick}
-    />
+    <span className="anticon" style={style} onClick={onClick}>
+      {cloneElement(icon, { size, rotate, color, ...otherProps })}
+    </span>
   );
 };
 

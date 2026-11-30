@@ -76,3 +76,13 @@
   width: 100%;
   height: 100%;
 }
+
+@keyframes loading_icon_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading_icon_spin {
+  animation: loading_icon_spin 1s linear infinite;
+}

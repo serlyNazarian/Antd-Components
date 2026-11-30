@@ -1,5 +1,5 @@
 import { Input } from 'antd';
-import UtilString from '../../utils/UtilString';
+import { UtilString } from '../../utils/UtilString';
 
 const InputText = ({
   label,

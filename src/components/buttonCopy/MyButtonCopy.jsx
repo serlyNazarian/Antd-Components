@@ -1,5 +1,6 @@
+import { Copy } from 'lucide-react';
 import UtilNotify from '../../utils/UtilNotify';
-import { CopyOutlined } from '@ant-design/icons';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import MyButtonSecondary from '../button/MyButtonSecondary';
 
 const MyButtonCopy = ({
@@ -25,7 +26,7 @@ const MyButtonCopy = ({
     <MyButtonSecondary
       label={label}
       onClick={handleCopy}
-      suffixIcon={<CopyOutlined />}
+      suffixIcon={<MyLucideIcon icon={Copy} />}
     />
   );
 };

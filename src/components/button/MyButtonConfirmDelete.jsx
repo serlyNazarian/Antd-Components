@@ -1,7 +1,8 @@
 import { Popconfirm } from 'antd';
 import MyButton from './MyButton';
+import { CircleHelp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import MyLucideIcon from '../icon/MyLucideIcon';
 
 const MyButtonConfirmDelete = ({
   icon,
@@ -44,7 +45,8 @@ const MyButtonConfirmDelete = ({
       okButtonProps={okButtonProps}
       cancelButtonProps={cancelButtonProps}
       icon={
-        <QuestionCircleOutlined
+        <MyLucideIcon
+          icon={CircleHelp}
           style={{
             color: 'red',
           }}

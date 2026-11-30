@@ -1,6 +1,7 @@
 import { useState, forwardRef } from 'react';
 import { Dropdown } from 'antd';
-import { DownOutlined } from '@ant-design/icons';
+import { ChevronDown } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import MySpace from '../space/MySpace';
 import { UtilArray } from '../../utils/UtilArray';
 import { UtilString } from '../../utils/UtilString';
@@ -55,7 +56,8 @@ const MyDropDown = forwardRef(
             <div style={{ marginTop: disableMarginTop ? 0 : 5 }}>
               {arrow ? (
                 <div className="arrow_bg">
-                  <DownOutlined
+                  <MyLucideIcon
+                    icon={ChevronDown}
                     style={{
                       transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform 0.2s',

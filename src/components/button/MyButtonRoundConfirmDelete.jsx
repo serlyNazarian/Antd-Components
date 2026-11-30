@@ -1,8 +1,9 @@
-import { forwardRef } from 'react';
 import MyButton from './MyButton';
 import { Popconfirm } from 'antd';
+import { forwardRef } from 'react';
+import { CircleHelp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import MyLucideIcon from '../icon/MyLucideIcon';
 
 const MyButtonRoundConfirmDelete = forwardRef(
   (
@@ -33,7 +34,8 @@ const MyButtonRoundConfirmDelete = forwardRef(
         okButtonProps={okButtonProps}
         cancelButtonProps={cancelButtonProps}
         icon={
-          <QuestionCircleOutlined
+          <MyLucideIcon
+            icon={CircleHelp}
             style={{
               color: 'red',
             }}

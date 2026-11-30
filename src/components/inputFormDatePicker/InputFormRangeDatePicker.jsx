@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 import { DatePicker } from 'antd';
 import FormItem from '../form/FormItem';
+import { ChevronDown } from 'lucide-react';
 import UtilDate from '../../utils/UtilDate';
 import { useTranslation } from 'react-i18next';
-import { DownOutlined } from '@ant-design/icons';
+import MyLucideIcon from '../icon/MyLucideIcon';
 
 const { RangePicker } = DatePicker;
 
@@ -88,7 +89,7 @@ const InputFormRangeDatePicker = ({
         placeholder={['From', 'To']}
         presets={rangePresets}
         onChange={handleOnChange}
-        suffixIcon={<DownOutlined />}
+        suffixIcon={<MyLucideIcon icon={ChevronDown} />}
       />
     </FormItem>
   );

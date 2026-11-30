@@ -1,6 +1,7 @@
 import { forwardRef, useImperativeHandle, useState } from 'react';
 import { Drawer } from 'antd';
-import { FilterOutlined } from '@ant-design/icons';
+import { Funnel } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import { useTranslation } from 'react-i18next';
 import MyDrawerButtons from './MyDrawerButtons';
 import useWindowSize from '../../hooks/UseWindowSize';
@@ -31,7 +32,7 @@ const MyDrawerFilter = forwardRef(
         <MyButtonFilled
           onClick={showDrawer}
           label={isMobile ? null : t('WORD_MORE_FILTERS')}
-          icon={<FilterOutlined />}
+          icon={<MyLucideIcon icon={Funnel} />}
           loading={loading}
           width={isMobile ? 50 : 130}
         />

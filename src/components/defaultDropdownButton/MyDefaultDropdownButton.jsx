@@ -1,5 +1,6 @@
 import { Dropdown } from 'antd';
-import { DownOutlined } from '@ant-design/icons';
+import { ChevronDown } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 import { UtilArray } from '../../utils/UtilArray';
 
 const MyDefaultDropdownButton = ({
@@ -21,7 +22,7 @@ const MyDefaultDropdownButton = ({
         items: dropdownMenuItems,
         onClick: onItemClick,
       }}
-      icon={<DownOutlined style={{ color: 'white' }} />}
+      icon={<MyLucideIcon icon={ChevronDown} style={{ color: 'white' }} />}
       trigger={['click']}
       size={size}
     >
