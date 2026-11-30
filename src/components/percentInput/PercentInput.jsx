@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react';
-import { Form, InputNumber } from 'antd';
+import { InputNumber } from 'antd';
+import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
@@ -62,14 +63,13 @@ const PercentInput = forwardRef(
     };
 
     return (
-      <Form.Item
+      <FormItem
         name={name}
         label={label}
         rules={rules}
         hidden={hidden}
         required={required}
         normalize={normalize}
-        validateTrigger="onSubmit"
         shouldUpdate={shouldUpdate}
         valuePropName={valuePropName}
         getValueProps={getValueProps}
@@ -97,7 +97,7 @@ const PercentInput = forwardRef(
           readOnly={readOnly}
           onFocus={(e) => e.target.select()}
         />
-      </Form.Item>
+      </FormItem>
     );
   }
 );

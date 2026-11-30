@@ -1,27 +1,18 @@
-import { Typography } from "antd";
+import { Typography } from 'antd';
 
 const { Text } = Typography;
 
-const MyText = ({
-  color,
-  style,
-  children,
-  fontSize,
-  lineHeight,
-  fontWeight,
-  bold = false,
-  ...otherProps
-}) => {
-  let styleLocal = {
-    color: color,
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-    lineHeight: lineHeight,
-    ...style,
-  };
-
+const MyText = ({ size, children, bold = false, style, ...otherProps }) => {
   return (
-    <Text {...otherProps} style={styleLocal} strong={bold}>
+    <Text
+      {...otherProps}
+      style={{
+        fontSize: size,
+        fontWeight: bold ? 'bold' : 'normal',
+        ...style,
+      }}
+      strong={bold}
+    >
       {children}
     </Text>
   );

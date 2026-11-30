@@ -1,18 +1,7 @@
-import { Typography } from "antd";
+import MyText from './MyText';
 
-const { Text } = Typography;
-
-const MyTextBold = ({ children, color, fontSize, style, ...otherProps }) => {
-  let styleLoc = {
-    color: color,
-    fontSize: fontSize,
-    ...style,
-  };
-  return (
-    <Text {...otherProps} style={styleLoc} strong={true}>
-      {children}
-    </Text>
-  );
+const MyTextBold = ({ ...otherProps }) => {
+  return <MyText bold {...otherProps} />;
 };
 
 export default MyTextBold;

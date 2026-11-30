@@ -1,8 +1,16 @@
-import MySelectWrapper from './MySelectWrapper';
+import { Select } from 'antd';
+import { ChevronDown } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 
-const MySelect = ({ style, width, block, ...otherProps }) => {
-  const styleLocal = { ...style, width: block ? '100%' : width || '' };
-  return <MySelectWrapper {...otherProps} style={styleLocal}></MySelectWrapper>;
+const MySelect = ({ ...otherProps }) => {
+  return (
+    <Select
+      {...otherProps}
+      suffixIcon={
+        suffixIcon || <MyLucideIcon icon={ChevronDown} strokeWidth={2} />
+      }
+    />
+  );
 };
 
 export default MySelect;

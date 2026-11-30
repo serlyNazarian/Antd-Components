@@ -1,18 +1,13 @@
 import { useMemo } from 'react';
-import { Segmented, Form } from 'antd';
-import { UtilString } from '../../utils/UtilString';
+import MySegmented from './MySegmented';
+import FormItem from '../form/FormItem';
 
 const MySegmentedFormItem = ({
-  name,
-  label,
   block,
-  color,
-  hidden,
   options,
   required,
   disabled,
   onChange,
-  className = UtilString.EMPTY_STRING,
   ...otherProps
 }) => {
   const rules = useMemo(() => {
@@ -24,21 +19,14 @@ const MySegmentedFormItem = ({
   }, [hidden, required]);
 
   return (
-    <Form.Item
-      name={name}
-      label={label}
-      rules={rules}
-      hidden={hidden}
-      className={className}
-      {...otherProps}
-    >
-      <Segmented
+    <FormItem rules={rules} required={required} {...otherProps}>
+      <MySegmented
         block={block}
         options={options}
         onChange={onChange}
         disabled={disabled}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

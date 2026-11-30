@@ -1,5 +1,7 @@
 export { default as MyAlert } from './alert/MyAlert';
 
+export { default as MyBadge } from './badge/MyBadge';
+
 export { default as MyButton } from './button/MyButton';
 export { default as MyButtonConfirm } from './button/MyButtonConfirm';
 export { default as MyButtonConfirmDelete } from './button/MyButtonConfirmDelete';
@@ -44,24 +46,26 @@ export { default as MyDrawer } from './drawer/MyDrawer';
 export { default as MyDrawerButtons } from './drawer/MyDrawerButtons';
 export { default as MyDrawerFilter } from './drawer/MyDrawerFilter';
 
+export { default as EditPageFormCard } from './editPageFormCard/EditPageFormCard';
+
 export { default as MyDropDown } from './dropdown/MyDropDown';
 
 export { default as MyFlex } from './flex/MyFlex';
 export { default as MyFlexCenter } from './flex/MyFlexCenter';
 export { default as MyFlexVertical } from './flex/MyFlexVertical';
 
-export { default as FormApp } from './formApp/FormApp';
+export { default as FormApp } from './form/FormApp';
+export { default as FormItem } from './form/FormItem';
 // export { default as MyCaptcha } from './googleCaptcha/MyCaptcha'; // requires react-google-recaptcha
 
 export { default as MyIcon } from './icon/MyIcon';
+export { default as MyLucideIcon } from './icon/MyLucideIcon';
 
 // export { default as IconRound } from './iconRound/IconRound'; // requires UrlHelper util
 
 export { default as MyImage } from './image/MyImage';
 
-export { default as MyDefaultCenteredColumn } from './infiniteScrollTable/MyDefaultCenteredColumn';
-export { default as MyDefaultSortArrows } from './infiniteScrollTable/MyDefaultSortArrows';
-export { default as MyTableInfinity } from './infiniteScrollTable/MyTableInfinity';
+export { default as MyDefaultSortArrows } from './table/MyDefaultSortArrows';
 
 export { default as InputEmailFormItem } from './inputForm/InputEmailFormItem';
 export { default as InputNumberFormItem } from './inputForm/InputNumberFormItem';
@@ -101,7 +105,6 @@ export { default as MySegmentedFormItem } from './segmented/MySegmentedFormItem'
 
 export { default as MySelect } from './select/MySelect';
 export { default as MySelectFormItem } from './select/MySelectFormItem';
-export { default as MySelectWrapper } from './select/MySelectWrapper';
 
 export { default as MySpace } from './space/MySpace';
 export { default as MySpaceColumn } from './space/MySpaceColumn';
@@ -115,6 +118,9 @@ export { default as MySwitchFormItemNumVal } from './switch/MySwitchFormItemNumV
 
 export { default as MyTable } from './table/MyTable';
 
+export { default as MySteps } from './steps/MySteps';
+
+export { default as MyTabs } from './tabs/MyTabs';
 export { default as MyTabsCard } from './tabs/MyTabsCard';
 
 export { default as MyTag } from './tag/MyTag';

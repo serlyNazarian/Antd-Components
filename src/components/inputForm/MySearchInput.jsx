@@ -1,19 +1,31 @@
-import { forwardRef } from 'react';
-import { SearchOutlined } from '@ant-design/icons';
+import { forwardRef, useImperativeHandle, useState } from 'react';
 import InputText from './InputText';
-import useWindowSize from '../../hooks/UseWindowSize';
+import { Search } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import UtilString from '../../utils/UtilString';
+import MyLucideIcon from '../myIcon/MyLucideIcon';
 
-const MySearchInput = forwardRef(({ ...otherProps }, ref) => {
-  const { isMobile } = useWindowSize();
+const SearchInput = forwardRef(({ ...otherProps }, ref) => {
+  const { t } = useTranslation();
+
+  const [searchValue, setSearchValue] = useState(UtilString.EMPTY_STRING);
+
+  useImperativeHandle(ref, () => ({
+    clear: () => {
+      setSearchValue('');
+    },
+  }));
 
   return (
     <InputText
       {...otherProps}
-      ref={ref}
-      prefix={<SearchOutlined style={{ marginRight: 2 }} />}
-      style={{ minWidth: isMobile ? '' : 260, maxWidth: isMobile ? 130 : '' }}
+      value={searchValue}
+      style={{ maxWidth: 250 }}
+      onChange={setSearchValue}
+      placeholder={t('WORD_SEARCH')}
+      prefix={<MyLucideIcon icon={Search} />}
     />
   );
 });
 
-export default MySearchInput;
+export default SearchInput;

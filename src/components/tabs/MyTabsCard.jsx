@@ -1,7 +1,7 @@
-import { Tabs } from 'antd';
+import MyTabs from './MyTabs';
 
 const MyTabsCard = ({ ...otherProps }) => {
-  return <Tabs {...otherProps} type="card" size="large" />;
+  return <MyTabs {...otherProps} type="card" size="large" />;
 };
 
 export default MyTabsCard;

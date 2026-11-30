@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { Form } from 'antd';
 import MySelect from './MySelect';
+import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
@@ -16,7 +16,6 @@ const MySelectFormItem = ({
   placeholder,
   errorMessage,
   tooltipTitle,
-  disableMargins,
   className = UtilString.EMPTY_STRING,
   ...otherProps
 }) => {
@@ -46,20 +45,18 @@ const MySelectFormItem = ({
   }, [errMessage, name, required, hidden]);
 
   return (
-    <Form.Item
+    <FormItem
       name={name}
       label={label}
       rules={rules}
       hidden={hidden}
       style={styleLocal}
-      hasFeedback={false}
       tooltip={tooltipTitle}
-      validateTrigger="onSubmit"
-      className={`${className} ${disableMargins ? 'disable_margins' : ''}`}
     >
       <MySelect
         {...otherProps}
         style={styleLocal}
+        onClear={onSearch}
         optionLabelProp="label"
         placeholder={placeholder || label || ''}
         showSearch={{
@@ -68,9 +65,8 @@ const MySelectFormItem = ({
           optionFilterProp: 'label',
           onSearch: onSearch,
         }}
-        onClear={onSearch}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

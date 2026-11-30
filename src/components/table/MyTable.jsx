@@ -1,43 +1,60 @@
-import { Table } from "antd";
-import MyPagination from "../pagination/MyPagination";
+import { Table } from 'antd';
+import MyPagination from '../pagination/MyPagination';
 
 const MyTable = ({
+  page,
   onRow,
-  scroll,
-  page = 0,
-  total = 0,
-  onRowClick,
+  total,
+  columns,
   onChangePage,
-  pageSize = 10,
-  onRowDoubleClick,
-  showHeader = true,
+  pageSize = 50,
+  footer = false,
+  pageSizeOptions,
+  noFooter = false,
+  onShowSizeChange,
+  showSizeChanger = true,
   ...otherProps
 }) => {
+  const enhancedColumns = columns?.map((col) => {
+    if (col.sorter) {
+      return {
+        ...col,
+        sortIcon: (props) => <MyDefaultSortArrows sortOrder={props} />,
+      };
+    }
+    return col;
+  });
+
   return (
-    <div>
-      <Table
-        {...otherProps}
-        pagination={false}
-        showHeader={showHeader}
-        onRow={
-          onRow ||
-          (() => {
-            return {
-              onClick: onRowClick, // click row
-              onDoubleClick: onRowDoubleClick, // double click row
-            };
-          })
-        }
-        scroll={scroll}
-      />
-      <MyPagination
-        total={total}
-        current={page + 1}
-        pageSize={pageSize}
-        onChange={onChangePage}
-        onShowSizeChange={(page, pageSize) => onChangePage(page, pageSize - 1)}
-      />
-    </div>
+    <Table
+      {...otherProps}
+      onRow={onRow}
+      pagination={false}
+      columns={enhancedColumns}
+      showSorterTooltip={false}
+      className={tableClassName}
+      footer={
+        noFooter
+          ? undefined
+          : () => (
+              <>
+                {footer}
+                {!footer ? (
+                  <MyPagination
+                    total={total}
+                    current={page}
+                    pageSize={pageSize}
+                    onChange={onChangePage}
+                    showQuickJumper={false}
+                    pageSizeOptions={pageSizeOptions}
+                    showSizeChanger={showSizeChanger}
+                    onShowSizeChange={onShowSizeChange}
+                  />
+                ) : null}
+              </>
+            )
+      }
+    />
   );
 };
 

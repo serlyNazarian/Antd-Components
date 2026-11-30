@@ -1,11 +1,10 @@
 import { useMemo } from 'react';
-import { Form, Input } from 'antd';
-import { MailOutlined } from '@ant-design/icons';
+import { Input } from 'antd';
+import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
 const InputEmailFormItem = ({
-  label,
   suffix,
   readOnly,
   placeholder,
@@ -13,8 +12,6 @@ const InputEmailFormItem = ({
   required = true,
   bordered = true,
   allowClear = true,
-  prefix = <MailOutlined />,
-  validateTrigger = 'onSubmit',
   classNameInput = UtilString.EMPTY_STRING,
   ...otherProps
 }) => {
@@ -34,16 +31,15 @@ const InputEmailFormItem = ({
   }, [hidden, label, placeholder, required, t]);
 
   return (
-    <Form.Item
+    <FormItem
       {...otherProps}
-      label={label}
       rules={rules}
       hidden={hidden}
-      validateTrigger={validateTrigger}
+      required={required}
+      placeholder={placeholder}
     >
       <Input
         suffix={suffix}
-        prefix={prefix}
         autoComplete="nope"
         readOnly={readOnly}
         allowClear={allowClear}
@@ -51,7 +47,7 @@ const InputEmailFormItem = ({
         placeholder={placeholder || label || ''}
         variant={!bordered ? 'borderless' : 'outlined'}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

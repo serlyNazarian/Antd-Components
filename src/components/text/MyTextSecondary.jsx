@@ -1,22 +1,7 @@
-import { Typography } from 'antd';
+import MyText from './MyText';
 
-const { Text } = Typography;
-
-const MyTextSecondary = ({
-  bold,
-  style,
-  children,
-  fontSize = 14,
-  // color = colors.textSecondary,
-}) => {
-  return (
-    <Text
-      style={{ fontSize: fontSize, color: color, ...style }}
-      strong={bold || false}
-    >
-      {children}
-    </Text>
-  );
+const MyTextSecondary = ({ ...otherProps }) => {
+  return <MyText type="secondary" {...otherProps} />;
 };
 
 export default MyTextSecondary;

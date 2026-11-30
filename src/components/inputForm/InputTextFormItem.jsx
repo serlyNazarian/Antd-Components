@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Form, Input } from 'antd';
+import { Input } from 'antd';
+import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
@@ -16,7 +17,6 @@ const InputTextFormItem = ({
   readOnly = false,
   required = false,
   autoFocus = false,
-  hasFeedback = false,
   allowClear = !required,
   className = UtilString.EMPTY_STRING,
   classNameInput = UtilString.EMPTY_STRING,
@@ -37,15 +37,13 @@ const InputTextFormItem = ({
   }, [errMessage, hidden, required]);
 
   return (
-    <Form.Item
+    <FormItem
       name={name}
       label={label}
       style={style}
       rules={rules}
       hidden={hidden}
       className={className}
-      hasFeedback={hasFeedback}
-      validateTrigger="onSubmit"
     >
       <Input
         className={classNameInput}
@@ -65,7 +63,7 @@ const InputTextFormItem = ({
           }
         }}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

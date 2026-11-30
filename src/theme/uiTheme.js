@@ -9,5 +9,6 @@ export const uiTheme = {
     Button: {
       paddingInline: 16,
     },
+    Divider: { marginXS: 10 },
   },
 };

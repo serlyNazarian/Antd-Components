@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Form, DatePicker } from 'antd';
+import { DatePicker } from 'antd';
+import FormItem from '../form/FormItem';
 import UtilDate from '../../utils/UtilDate';
 import { useTranslation } from 'react-i18next';
 import { DownOutlined } from '@ant-design/icons';
@@ -16,7 +17,6 @@ const InputFormRangeDatePicker = ({
   required = false,
   readOnly = false,
   allowClear = true,
-  hasFeedback = false,
   format = 'DD/MM/YYYY',
 }) => {
   const { t } = useTranslation();
@@ -71,14 +71,13 @@ const InputFormRangeDatePicker = ({
   };
 
   return (
-    <Form.Item
+    <FormItem
       name={name}
       label={label}
       rules={rules}
       style={style}
       hidden={hidden}
       layout="vertical"
-      hasFeedback={hasFeedback}
     >
       <RangePicker
         format={format}
@@ -91,7 +90,7 @@ const InputFormRangeDatePicker = ({
         onChange={handleOnChange}
         suffixIcon={<DownOutlined />}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

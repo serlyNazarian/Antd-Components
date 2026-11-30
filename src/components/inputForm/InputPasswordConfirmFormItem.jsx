@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Form, Input } from 'antd';
+import { Input } from 'antd';
+import FormItem from '../form/FormItem';
 import { LockOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
@@ -12,7 +13,6 @@ const InputPasswordConfirmFormItem = ({
   hidden = false,
   required = true,
   allowClear = true,
-  hasFeedback = false,
   prefix = <LockOutlined />,
   className = UtilString.EMPTY_STRING,
   classNameInput = UtilString.EMPTY_STRING,
@@ -41,14 +41,12 @@ const InputPasswordConfirmFormItem = ({
   }, [hidden, required, t]);
 
   return (
-    <Form.Item
+    <FormItem
       name={name}
       label={label}
       rules={rules}
       hidden={hidden}
       className={className}
-      hasFeedback={hasFeedback}
-      validateTrigger="onSubmit"
       dependencies={['password']}
     >
       <Input.Password
@@ -59,7 +57,7 @@ const InputPasswordConfirmFormItem = ({
         className={classNameInput}
         placeholder={placeholder || label || ''}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

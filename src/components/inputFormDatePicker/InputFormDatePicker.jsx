@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Form, DatePicker } from 'antd';
+import { DatePicker } from 'antd';
+import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilDate } from '../../utils/UtilDate';
 import { UtilString } from '../../utils/UtilString';
@@ -21,7 +22,6 @@ const InputFormDatePicker = ({
   readOnly = false,
   allowClear = true,
   name = 'DateValue',
-  hasFeedback = false,
   format = 'DD/MM/YYYY',
   className = UtilString.EMPTY_STRING,
 }) => {
@@ -54,7 +54,7 @@ const InputFormDatePicker = ({
   };
 
   return (
-    <Form.Item
+    <FormItem
       name={name}
       label={label}
       rules={rules}
@@ -63,7 +63,6 @@ const InputFormDatePicker = ({
       layout={layout}
       required={required}
       className={className}
-      hasFeedback={hasFeedback}
       getValueFromEvent={handleGetValueFromEvent}
     >
       <DatePicker
@@ -81,7 +80,7 @@ const InputFormDatePicker = ({
         onChange={handleOnChange}
         disabled={disabled}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

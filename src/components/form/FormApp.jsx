@@ -5,11 +5,12 @@ const FormApp = ({
   loading,
   children,
   onFinishFailed,
+  size = 'middle',
   name = 'FormApp',
+  preserve = false,
   layout = 'vertical',
   autoComplete = 'off',
   validateTrigger = ['onSubmit'],
-  // validateTrigger = ['onBlur', 'onChange', 'onSubmit'],
   ...otherProps
 }) => {
   const handleonFinishFailed = (error) => {
@@ -21,8 +22,9 @@ const FormApp = ({
     <Form
       {...otherProps}
       name={name}
+      size={size}
       layout={layout}
-      preserve={false}
+      preserve={preserve}
       autoComplete={autoComplete}
       validateTrigger={validateTrigger}
       onFinishFailed={handleonFinishFailed}

@@ -1,8 +1,9 @@
-import { Checkbox, Form } from 'antd';
+import { Checkbox } from 'antd';
+import FormItem from '../form/FormItem';
 
 const CheckBoxFormItem = ({ name, label, onChange }) => {
   return (
-    <Form.Item name={name} valuePropName="checked">
+    <FormItem name={name} valuePropName="checked">
       <Checkbox
         onChange={(e) => {
           onChange && onChange(e.target.checked);
@@ -10,7 +11,7 @@ const CheckBoxFormItem = ({ name, label, onChange }) => {
       >
         {label}
       </Checkbox>
-    </Form.Item>
+    </FormItem>
   );
 };
 

@@ -1,5 +1,6 @@
 import { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
-import { Form, InputNumber } from 'antd';
+import { InputNumber } from 'antd';
+import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
@@ -23,7 +24,6 @@ const InputNumberFormItem = forwardRef(
       controls = false,
       required = false,
       autoFocus = false,
-      hasFeedback = false,
       className = UtilString.EMPTY_STRING,
       ...otherProps
     },
@@ -52,14 +52,12 @@ const InputNumberFormItem = forwardRef(
     }, [errorMsg, hidden, label, required, t]);
 
     return (
-      <Form.Item
+      <FormItem
         name={name}
         label={label}
         rules={rules}
         hidden={hidden}
         tooltip={tooltipTitle}
-        hasFeedback={hasFeedback}
-        validateTrigger="onSubmit"
         className={`full_width ${className}`}
         style={{ height: hidden ? 0 : undefined }}
       >
@@ -87,7 +85,7 @@ const InputNumberFormItem = forwardRef(
             }
           }}
         />
-      </Form.Item>
+      </FormItem>
     );
   }
 );

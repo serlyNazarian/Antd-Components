@@ -1,7 +1,7 @@
 import { Segmented } from 'antd';
 
-const MySegmented = ({ color, style, ...otherProps }) => {
-  return <Segmented {...otherProps} style={{ width: 300, ...style }} />;
+const MySegmented = ({ ...otherProps }) => {
+  return <Segmented {...otherProps} />;
 };
 
 export default MySegmented;

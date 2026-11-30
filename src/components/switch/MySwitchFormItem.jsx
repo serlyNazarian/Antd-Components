@@ -1,6 +1,7 @@
-import { Form, Switch } from 'antd';
-import { UtilString } from '../../utils/UtilString';
-import { InfoCircleOutlined } from '@ant-design/icons';
+import MySwitch from './MySwitch';
+import FormItem from '../form/FormItem';
+import { CircleAlert } from 'lucide-react';
+import MyLucideIcon from '../icon/MyLucideIcon';
 
 const MySwitchFormItem = ({
   name,
@@ -9,26 +10,25 @@ const MySwitchFormItem = ({
   disabled,
   required,
   tooltipTitle,
-  className = UtilString.EMPTY_STRING,
 }) => {
   return (
-    <Form.Item
-      label={label}
+    <FormItem
       name={name}
-      valuePropName="checked"
+      label={label}
       layout="horizontal"
       required={required}
+      valuePropName="checked"
       tooltip={
         tooltipTitle
           ? {
               title: tooltipTitle,
-              icon: <InfoCircleOutlined />,
+              icon: <MyLucideIcon icon={CircleAlert} />,
             }
           : null
       }
     >
-      <Switch onChange={onChange} disabled={disabled} />
-    </Form.Item>
+      <MySwitch onChange={onChange} disabled={disabled} />
+    </FormItem>
   );
 };
 

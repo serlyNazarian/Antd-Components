@@ -1,9 +1,8 @@
-import { theme } from 'antd';
-import { MenuOutlined, ArrowRightOutlined } from '@ant-design/icons';
 import MyText from '../text/MyText';
 import MyFlex from '../flex/MyFlex';
+import { ChevronLeft } from 'lucide-react';
 import MyTextBold from '../text/MyTextBold';
-import useWindowSize from '../../hooks/UseWindowSize';
+import MyLucideIcon from '../icon/MyLucideIcon';
 
 const MyPageHeader = ({
   title,
@@ -12,32 +11,26 @@ const MyPageHeader = ({
   extraLeft,
   extraRight,
   fontSize = 20,
-  iconColor,
 }) => {
-  const { token } = theme.useToken();
-  const { isMobile } = useWindowSize();
-
-  const backIconColor = iconColor || token.colorText;
-
   return (
-    <MyFlex align="center" justify="space-between" style={{ minHeight: 50 }}>
+    <MyFlex align="center" justify="space-between" style={{ height: 40 }}>
       <MyFlex>
-        {Boolean(isMobile) && <MenuOutlined style={{ cursor: 'pointer' }} />}
         <MyFlex align="center">
           {onBack && (
-            <MyText className="arrow_icon" style={{ cursor: 'pointer' }}>
-              <ArrowRightOutlined
+            <div className="arrow_icon link_cursor">
+              <MyLucideIcon
+                strokeWidth={2}
                 onClick={onBack}
-                style={{ color: backIconColor }}
+                icon={ChevronLeft}
               />
-            </MyText>
+            </div>
           )}
           {title && <MyTextBold fontSize={fontSize}>{title}</MyTextBold>}
         </MyFlex>
         {subTitle && <MyText>{subTitle}</MyText>}
-        <div>{extraLeft}</div>
+        <MyFlex align="center">{extraLeft}</MyFlex>
       </MyFlex>
-      <div>{extraRight}</div>
+      <MyFlex align="center">{extraRight}</MyFlex>
     </MyFlex>
   );
 };

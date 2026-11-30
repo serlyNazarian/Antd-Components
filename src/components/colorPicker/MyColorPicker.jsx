@@ -1,34 +1,19 @@
-import { useMemo } from 'react';
-import { ColorPicker, Form } from 'antd';
-import { useTranslation } from 'react-i18next';
+import { ColorPicker } from 'antd';
+import FormItem from '../form/FormItem';
 
 const MyColorPicker = ({
   name,
   label,
   color,
   hidden,
-  required,
   onChange,
-  placeholder,
   disabled = false,
   layout = 'horizontal',
 }) => {
-  const { t } = useTranslation();
-
-  const rules = useMemo(() => {
-    return [
-      {
-        required: required,
-        message: `${placeholder || label} ${t('WORD_IS_REQUIRED')}`,
-      },
-    ];
-  }, [label, placeholder, required, t]);
-
   return (
-    <Form.Item
+    <FormItem
       name={name}
       label={label}
-      rules={rules}
       hidden={hidden}
       layout={layout}
       className="my_color_row"
@@ -39,7 +24,7 @@ const MyColorPicker = ({
         disabled={disabled}
         onChange={(_, ee) => onChange && onChange(ee)}
       />
-    </Form.Item>
+    </FormItem>
   );
 };
 

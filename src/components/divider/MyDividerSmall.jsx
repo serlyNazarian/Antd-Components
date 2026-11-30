@@ -1,9 +1,7 @@
-import { Divider } from 'antd';
+import MyDivider from './MyDivider';
 
-const MyDividerSmall = ({ smaller = true, className = '' }) => {
-  return (
-    <Divider className={className} style={{ margin: smaller ? '5px 0' : '' }} />
-  );
+const MyDividerSmall = () => {
+  return <MyDivider size="small" />;
 };
 
 export default MyDividerSmall;
