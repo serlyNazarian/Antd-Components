@@ -26,3 +26,9 @@ This repository publishes `my-ui-lib-ubicross`, a reusable React component libra
 2. Format edited files with the Prettier configuration in `.vscode/.prettierrc.json`. When invoking Prettier from the repository root, pass that config explicitly and target only edited files.
 3. For code changes, run `npm run build` and verify that changed imports and public exports resolve. When removing a component, style, or asset, check remaining references and clean up any imports or exports made obsolete by the change.
 4. Summarize what changed, what was verified, and anything still unverified.
+
+## Publishing
+
+1. Before every publish, including retries, check the current npm release with `npm view my-ui-lib-ubicross dist-tags.latest`. Use that published version as the baseline and increment its patch number by one (for example, `1.1.6` becomes `1.1.7`).
+2. Before publishing, set the same release version in `package.json` and `package-lock.json`. Add a dated entry for that version to `CHANGELOG.md` and update `README.md` so its current release heading and usage examples reflect the release.
+3. Run `npm run build` and `npm pack --dry-run` to verify the version and package contents. After publishing, check the npm `latest` tag again to confirm the release is live.
