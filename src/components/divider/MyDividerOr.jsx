@@ -1,3 +1,4 @@
+import MyDividerSmall from './MyDividerSmall';
 import { useTranslation } from 'react-i18next';
 
 const MyDividerOr = ({ label }) => {

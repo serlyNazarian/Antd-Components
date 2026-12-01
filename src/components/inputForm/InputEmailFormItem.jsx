@@ -1,10 +1,11 @@
-import { useMemo } from 'react';
 import { Input } from 'antd';
+import { useMemo } from 'react';
 import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
 
 const InputEmailFormItem = ({
+  label,
   suffix,
   readOnly,
   placeholder,
@@ -33,6 +34,7 @@ const InputEmailFormItem = ({
   return (
     <FormItem
       {...otherProps}
+      label={label}
       rules={rules}
       hidden={hidden}
       required={required}

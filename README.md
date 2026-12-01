@@ -2,12 +2,12 @@
 
 A custom Ant Design component library built with React
 
-## Current release (1.1.12)
+## Current release (1.1.13)
 
 ## Installation
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.12
+npm install my-ui-lib-ubicross@1.1.13
 ```
 
 ### Peer Dependencies
@@ -163,6 +163,8 @@ Notes:
 
 See the [component catalog](COMPONENTS.md) for every public component, usage examples, and app integration requirements.
 
+`OutsideLayout` is available for standalone pages such as sign-in. See the [changelog](CHANGELOG.md) for changes to the layout exports.
+
 ## Development
 
 ### Setup
@@ -209,6 +211,7 @@ src/
 │   ├── button/
 │   ├── card/
 │   ├── inputForm/
+│   ├── layouts/
 │   ├── select/
 │   └── ...
 ├── hooks/

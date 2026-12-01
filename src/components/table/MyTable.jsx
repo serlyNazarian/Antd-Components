@@ -1,5 +1,6 @@
 import { Table } from 'antd';
 import MyPagination from '../pagination/MyPagination';
+import MyDefaultSortArrows from './MyDefaultSortArrows';
 
 const MyTable = ({
   page,
@@ -13,10 +14,11 @@ const MyTable = ({
   noFooter = false,
   onShowSizeChange,
   showSizeChanger = true,
+  tableClassName,
   ...otherProps
 }) => {
   const enhancedColumns = columns?.map((col) => {
-    if (col.sorter) {
+    if (col.sorter && !col.sortIcon) {
       return {
         ...col,
         sortIcon: (props) => <MyDefaultSortArrows sortOrder={props} />,
@@ -32,7 +34,7 @@ const MyTable = ({
       pagination={false}
       columns={enhancedColumns}
       showSorterTooltip={false}
-      className={tableClassName}
+      className={tableClassName ?? otherProps.className}
       footer={
         noFooter
           ? undefined

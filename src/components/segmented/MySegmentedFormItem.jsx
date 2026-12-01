@@ -8,6 +8,7 @@ const MySegmentedFormItem = ({
   required,
   disabled,
   onChange,
+  hidden = false,
   ...otherProps
 }) => {
   const rules = useMemo(() => {
@@ -19,7 +20,7 @@ const MySegmentedFormItem = ({
   }, [hidden, required]);
 
   return (
-    <FormItem rules={rules} required={required} {...otherProps}>
+    <FormItem rules={rules} required={required} hidden={hidden} {...otherProps}>
       <MySegmented
         block={block}
         options={options}

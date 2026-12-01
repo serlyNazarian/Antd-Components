@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.13] - 2026-12-02
+
+### Added
+
+- Exported `OutsideLayout` for standalone pages.
+
+### Fixed
+
+- Reduced the gap below labels in large vertical forms.
+
+- Fixed render crashes in `InputEmailFormItem`, `MyDividerOr`, `MyLinkConfirm`, `MySegmentedFormItem`, `MyTable`, `NumberWithBg`, and `NumberWithBgAndTitle`.
+
+### Removed
+
+- Removed the `MyDefaultPageHeader` export and deleted the unused `MyDefaultPageLayout` and `MyDefaultPageWrapper` components.
+
 ## [1.1.12] - 2026-12-01
 
 ### Added

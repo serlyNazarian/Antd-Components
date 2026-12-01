@@ -30,10 +30,6 @@ export { default as CopyableTextBg } from './copyableTextBg/CopyableTextBg';
 
 export { default as MyDataEmpty } from './dataEmpty/MyDataEmpty';
 
-export { default as MyDefaultPageHeader } from './defaultPageHeader/MyDefaultPageHeader';
-// export { default as MyDefaultPageLayout } from './defaultPageLayout/MyDefaultPageLayout'; // requires react-helmet
-// export { default as MyDefaultPageWrapper } from './defaultPageLayout/MyDefaultPageWrapper'; // requires react-helmet
-
 export { default as Div } from './div/Div';
 
 export { default as MyDivider } from './divider/MyDivider';
@@ -54,7 +50,6 @@ export { default as MyFlexVertical } from './flex/MyFlexVertical';
 
 export { default as FormApp } from './form/FormApp';
 export { default as FormItem } from './form/FormItem';
-// export { default as MyCaptcha } from './googleCaptcha/MyCaptcha'; // requires react-google-recaptcha
 
 export { default as MyIcon } from './icon/MyIcon';
 export { default as MyLucideIcon } from './icon/MyLucideIcon';
@@ -74,8 +69,7 @@ export { default as InputTextAreaFormItem } from './inputForm/InputTextAreaFormI
 export { default as InputTextFormItem } from './inputForm/InputTextFormItem';
 export { default as MySearchInput } from './inputForm/MySearchInput';
 
-// export { default as InputFormDatePicker } from './inputFormDatePicker/InputFormDatePicker'; // requires UtilDate util
-// export { default as InputFormRangeDatePicker } from './inputFormDatePicker/InputFormRangeDatePicker'; // requires UtilDate util
+export { default as OutsideLayout } from './layouts/OutsideLayout';
 
 export { default as MyLink } from './link/MyLink';
 export { default as MyLinkA } from './link/MyLinkA';
@@ -89,7 +83,6 @@ export { default as LoadingIconAppCenter } from './loadingIcon/LoadingIconAppCen
 
 export { default as MyModal } from './modal/MyModal';
 export { default as MyModalFooter } from './modal/MyModalFooter';
-// export { default as MyMonthPicker } from './monthPicker/MyMonthPicker'; // requires UtilDate util
 
 export { default as InputOtpFormItem } from './otpInput/InputOtpFormItem';
 export { default as MyOtpInput } from './otpInput/MyOtpInput';

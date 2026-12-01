@@ -77,6 +77,17 @@
   height: 100%;
 }
 
+.ant-form.ant-form-vertical.ant-form-large .ant-form-item .ant-form-item-label {
+  padding-block-end: 4px;
+}
+
+.ant-form.ant-form-vertical.ant-form-large
+  .ant-form-item
+  .ant-form-item-label
+  > label {
+  height: auto;
+}
+
 @keyframes loading_icon_spin {
   to {
     transform: rotate(360deg);

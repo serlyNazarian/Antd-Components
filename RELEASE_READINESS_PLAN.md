@@ -157,18 +157,12 @@ Several components exist in `src` or are listed in the README but are not export
 Components requiring a decision include:
 
 - `MyProgressBar`
-- `MyMonthPicker`
-- `InputFormDatePicker`
-- `InputFormRangeDatePicker`
-- `MyDefaultPageLayout`
-- `MyDefaultPageWrapper`
-- `MyCaptcha`
 - `IconRound`
 
 Tasks:
 
 - [ ] Decide whether each component is supported, postponed, or removed.
-- [ ] Add missing utilities such as `UtilDate`, `UtilNumber`, `UrlHelper`, and `MyHelmet` where appropriate.
+- [ ] Add missing utilities such as `UtilNumber` and `UrlHelper` where appropriate.
 - [ ] Add required dependencies for supported components.
 - [ ] Export every supported component from the public entry point.
 - [ ] Remove unsupported components from the README.

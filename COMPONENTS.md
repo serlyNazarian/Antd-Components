@@ -1,11 +1,11 @@
 # Component catalog
 
-Use this reference to choose components from `my-ui-lib-ubicross` in another React project. The catalog reflects the public exports in this repository's v1.1.12 source. Import the names below directly from the package root.
+Use this reference to choose components from `my-ui-lib-ubicross` in another React project. The catalog reflects the public exports in v1.1.13. Import the names below directly from the package root.
 
 ## Getting started
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.12
+npm install my-ui-lib-ubicross@1.1.13
 ```
 
 The package declares React 18+, Ant Design 5+, React Router DOM 6, and `react-i18next` 11+ as peer dependencies. Import the shared stylesheet once in your app entry point. Icons come from the separate `my-ui-lib-ubicross/icons` entry, which re-exports Lucide.
@@ -64,12 +64,21 @@ Place form-bound controls inside `FormApp` or Ant Design's `Form` and pass a fie
 
 | Exports | Use for |
 | --- | --- |
-| `MyPageHeader`, `MyDefaultPageHeader` | Page headings and a header with `left` and `right` content slots. |
+| `MyPageHeader` | Page headings. |
+| `OutsideLayout` | Layout for standalone pages such as sign-in. Pass page content as children and use `isCenter` to center it within the available content area. Children that suspend render nothing until ready. |
 | `MyCard`, `MyCardTransparent` | Cards with standard and transparent styling. |
 | `Div`, `MyFlex`, `MyFlexCenter`, `MyFlexVertical` | Layout containers for alignment and stacking. |
 | `MySpace`, `MySpaceColumn` | Spacing between elements, including a vertical preset. |
 | `MyDivider`, `MyDividerSmall`, `MyDividerOr` | Standard, compact, and translated “or” dividers. |
 | `MyText`, `MyTextBold`, `MyTextSecondary`, `MyTextTitle` | Standard, bold, secondary, and title text. |
+
+```jsx
+import { OutsideLayout } from 'my-ui-lib-ubicross';
+
+export default function SignInPage({ children }) {
+  return <OutsideLayout isCenter>{children}</OutsideLayout>;
+}
+```
 
 ## Data display and feedback
 

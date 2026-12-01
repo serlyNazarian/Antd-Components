@@ -1,24 +1,26 @@
+import { theme } from 'antd';
 import MyFlex from '../flex/MyFlex';
-import MyText from '../text/MyText';
+import NumberWithBg from './NumberWithBg';
 import MyTextBold from '../text/MyTextBold';
 
 const NumberWithBgAndTitle = ({
   title,
   number,
+  bgColor,
+  numbColor,
+  titleColor,
   gap = 8,
-  // bgColor = colors.primaryColor,
-  // numbColor = colors.whiteColor,
-  // titleColor = colors.primaryColor,
 }) => {
+  const { token } = theme.useToken();
+
   return (
     <MyFlex gap={gap}>
-      <MyText
-        className="number_bg"
-        style={{ color: numbColor, backgroundColor: bgColor }}
-      >
-        {number}
-      </MyText>
-      {title && <MyTextBold style={{ color: titleColor }}>{title}</MyTextBold>}
+      <NumberWithBg number={number} color={numbColor} bgColor={bgColor} />
+      {title && (
+        <MyTextBold style={{ color: titleColor ?? token.colorPrimary }}>
+          {title}
+        </MyTextBold>
+      )}
     </MyFlex>
   );
 };
