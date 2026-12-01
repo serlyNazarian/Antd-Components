@@ -1,9 +1,7 @@
-import { useMemo } from 'react';
 import { Input } from 'antd';
+import { useMemo } from 'react';
 import FormItem from '../form/FormItem';
-// import SVGLock from '../../icons/SVGLock';
 import { useTranslation } from 'react-i18next';
-import { UtilString } from '../../utils/UtilString';
 
 const InputPasswordFormItem = ({
   name,
@@ -13,10 +11,7 @@ const InputPasswordFormItem = ({
   hidden = false,
   required = true,
   allowClear = true,
-  // prefix = <SVGLock />,
   validateComplexity = true,
-  className = UtilString.EMPTY_STRING,
-  classNameInput = UtilString.EMPTY_STRING,
 }) => {
   const { t } = useTranslation();
 
@@ -58,20 +53,12 @@ const InputPasswordFormItem = ({
   }, [hidden, required, validateComplexity, t]);
 
   return (
-    <FormItem
-      name={name}
-      label={label}
-      rules={rules}
-      hidden={hidden}
-      className={className}
-    >
+    <FormItem name={name} label={label} rules={rules} hidden={hidden}>
       <Input.Password
-        className={classNameInput}
         readOnly={readOnly}
-        placeholder={placeholder || label || ''}
-        prefix={prefix}
         autoComplete="nope"
         allowClear={allowClear}
+        placeholder={placeholder || label || ''}
       />
     </FormItem>
   );
