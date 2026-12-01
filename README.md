@@ -2,12 +2,12 @@
 
 A custom Ant Design component library built with React
 
-## Current release (1.1.11)
+## Current release (1.1.12)
 
 ## Installation
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.11
+npm install my-ui-lib-ubicross@1.1.12
 ```
 
 ### Peer Dependencies

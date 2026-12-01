@@ -1,11 +1,11 @@
 # Component catalog
 
-Use this reference to choose components from `my-ui-lib-ubicross` in another React project. The catalog reflects the public exports in this repository's v1.1.11 source. Import the names below directly from the package root.
+Use this reference to choose components from `my-ui-lib-ubicross` in another React project. The catalog reflects the public exports in this repository's v1.1.12 source. Import the names below directly from the package root.
 
 ## Getting started
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.11
+npm install my-ui-lib-ubicross@1.1.12
 ```
 
 The package declares React 18+, Ant Design 5+, React Router DOM 6, and `react-i18next` 11+ as peer dependencies. Import the shared stylesheet once in your app entry point. Icons come from the separate `my-ui-lib-ubicross/icons` entry, which re-exports Lucide.

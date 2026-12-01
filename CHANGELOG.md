@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.12] - 2026-12-01
+
+### Added
+
+- Exported `MyPopconfirm` and `MyLinkConfirm` and added a public component catalog.
+
+### Changed
+
+- Updated shared form labels, field margins, and control sizing to match Ordersbook.
+- Updated confirmation wrappers to support separate click and confirmation callbacks.
+- Simplified card, input, and typography wrappers and adopted Ant Design's `strong` prop for emphasis.
+
+### Removed
+
+- Removed the `MyDefaultDropdownButton` export and deleted the unused CAPTCHA and form date picker wrappers.
+
 ## [1.1.11] - 2026-12-01
 
 ### Changed
