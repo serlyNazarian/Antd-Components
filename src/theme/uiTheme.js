@@ -10,5 +10,6 @@ export const uiTheme = {
       paddingInline: 16,
     },
     Divider: { marginXS: 10 },
+    Form: { verticalLabelPadding: '0 0 4px' },
   },
 };
