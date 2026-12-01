@@ -161,59 +161,7 @@ Notes:
 
 ## Available Components
 
-### Buttons
-
-- `MyButton` - Base button component
-- `MyButtonMain` - Primary call-to-action button
-- `MyButtonSecondary` - Secondary button
-- `MyButtonDanger` - Danger/delete action button
-- `MyButtonDelete` - Delete button variant
-- `MyButtonConfirmDelete` - Delete with confirmation
-- And more...
-
-### Layout
-
-- `MyDefaultPageLayout` - Standard page wrapper
-- `MyDefaultPageHeader` - Page header component
-- `MyFlex` / `MyFlexVertical` - Flexible layout
-- `MySpace` - Spacing component
-
-### Forms
-
-- `MyCheckBox` - Checkbox component
-- `MySelect` - Select dropdown
-- `InputText` - Text input
-- `InputTextFormItem` - Form text input
-- `InputTextAreaFormItem` - Form text area
-- `InputNumberFormItem` - Form number input
-- `InputEmailFormItem` - Form email input
-- `InputPasswordFormItem` - Form password input
-- `InputPasswordConfirmFormItem` - Form confirm password input
-- `InputFormDatePicker` - Form date picker
-- `InputFormRangeDatePicker` - Form range date picker
-- `MyColorPicker` - Color picker
-- `InputOtpFormItem` / `MyOtpInput` - OTP inputs
-- `SelectLanguage` / `SelectTheme` - language and theme selectors
-
-### Data Display
-
-- `MyTable` - Data table component
-- `MyTableInfinity` - Infinite scrolling table
-- `MyPagination` - Pagination
-- `MyTag` - Tag component
-- `MyStatistic` - Statistic display
-
-### Other
-
-- `MyAlert` - Alert/notification
-- `MyModal` - Modal dialog
-- `MyDrawer` - Drawer component
-- `MyTooltip` - Tooltip
-- `MyIcon` - Icon wrapper
-- `MyDivider` - Divider line
-- `MyImage` - Image wrapper
-- `MyProgressBar` - Progress display
-- `PercentInput` - Percent value input
+See the [component catalog](COMPONENTS.md) for every public component, usage examples, and app integration requirements.
 
 ## Development
 

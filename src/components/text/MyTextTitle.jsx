@@ -1,11 +1,7 @@
 import MyText from './MyText';
 
-const MyTextTitle = ({ children, fontSize = 16, ...otherProps }) => {
-  return (
-    <MyText bold fontSize={fontSize} {...otherProps}>
-      {children}
-    </MyText>
-  );
+const MyTextTitle = ({ children, ...otherProps }) => {
+  return <MyText strong {...otherProps} />;
 };
 
 export default MyTextTitle;

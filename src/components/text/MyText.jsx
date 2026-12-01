@@ -2,17 +2,9 @@ import { Typography } from 'antd';
 
 const { Text } = Typography;
 
-const MyText = ({ size, children, bold = false, style, ...otherProps }) => {
+const MyText = ({ children, bold, strong = bold, ...otherProps }) => {
   return (
-    <Text
-      {...otherProps}
-      style={{
-        fontSize: size,
-        fontWeight: bold ? 'bold' : 'normal',
-        ...style,
-      }}
-      strong={bold}
-    >
+    <Text {...otherProps} strong={strong}>
       {children}
     </Text>
   );

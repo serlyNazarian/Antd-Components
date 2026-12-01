@@ -1,5 +1,4 @@
 import { Input } from 'antd';
-import { UtilString } from '../../utils/UtilString';
 
 const InputText = ({
   label,
@@ -13,11 +12,9 @@ const InputText = ({
   onPressEnter,
   readOnly = false,
   allowClear = true,
-  className = UtilString.EMPTY_STRING,
 }) => {
   return (
     <Input
-      className={`my_input ${className}`}
       style={style}
       value={value}
       readOnly={readOnly}
