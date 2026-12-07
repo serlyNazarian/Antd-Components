@@ -4,6 +4,8 @@ A custom Ant Design component library built with React
 
 ## Current release (1.1.13)
 
+This release adds TypeScript declarations and updates the library for Ant Design 6.7. See the [component catalog](COMPONENTS.md) for the new table, drawer, and form APIs.
+
 ## Installation
 
 ```bash
