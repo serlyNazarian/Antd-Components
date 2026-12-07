@@ -1,14 +1,14 @@
 # Component catalog
 
-Use this reference to choose components from `my-ui-lib-ubicross` in another React project. The catalog reflects the public exports in v1.1.13. Import the names below directly from the package root.
+Use this reference to choose components from `my-ui-lib-ubicross` in another React project. The catalog reflects the public exports in v1.1.14. Import the names below directly from the package root.
 
 ## Getting started
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.13
+npm install my-ui-lib-ubicross@1.1.14
 ```
 
-The package declares React 18+, Ant Design 5+, React Router DOM 6, and `react-i18next` 11+ as peer dependencies. Import the shared stylesheet once in your app entry point. Icons come from the separate `my-ui-lib-ubicross/icons` entry, which re-exports Lucide.
+The package declares React 18+, Ant Design 6.7+, React Router DOM 6, and `react-i18next` 11+ as peer dependencies. Import the shared stylesheet once in your app entry point. Icons come from the separate `my-ui-lib-ubicross/icons` entry, which re-exports Lucide.
 
 ```jsx
 import { MyButton, MyCard } from 'my-ui-lib-ubicross';
@@ -46,7 +46,7 @@ export default function ProjectsCard({ onAdd }) {
 | Exports | Use for |
 | --- | --- |
 | `FormApp`, `FormItem` | Ant Design form and field wrappers. |
-| `EditPageFormCard` | Form card with a preset “Edit Page” heading. |
+| `EditPageFormCard` | Form card with a configurable heading, loading skeleton, and optional actions. |
 | `InputText`, `MySearchInput` | Standalone text and search inputs. |
 | `InputTextFormItem`, `InputTextAreaFormItem`, `InputNumberFormItem` | Single-line, multiline, and numeric fields. |
 | `InputEmailFormItem`, `InputPasswordFormItem`, `InputPasswordConfirmFormItem` | Email, password, and password confirmation fields. |
@@ -56,9 +56,36 @@ export default function ProjectsCard({ onAdd }) {
 | `MySegmented`, `MySegmentedFormItem` | Standalone and form-bound segmented controls. |
 | `MySwitch`, `MySwitchFormItem`, `MySwitchFormItemNumVal` | Standalone switch, boolean form switch, and form switch with configurable checked and unchecked values (defaults `1` and `2`). |
 | `MyColorPicker`, `PercentInput` | Color and percentage fields for forms. |
+| `MyDatePickerRange` | Controlled Day.js date range with a responsive layout. |
 | `SelectTheme` | Light, dark, and system theme selection. Apply the selected theme in your app. |
 
 Place form-bound controls inside `FormApp` or Ant Design's `Form` and pass a field `name`. For example, `<InputTextFormItem name="projectName" label="Project name" required />`.
+
+### EditPageFormCard
+
+`<EditPageFormCard>{fields}</EditPageFormCard>` renders an “Edit Page” heading and a `FormApp`. Set `title` for the visible heading and pass `headerAction` to render a control beside it. Manage the browser tab title in the consuming app.
+
+The card defaults to Ant Design's small size and a 650 px maximum width when the shared stylesheet is loaded. Use `cardProps` to pass options such as `size`, `style`, and `className`. Set `loading` to show the card skeleton. Form props such as `form`, `name`, `initialValues`, and `onFinish` pass through to `FormApp`.
+
+Pass `onBack` to show a Back button and `onCancel` to show a Cancel button. Override their labels through `backLabel` and `cancelLabel`. Pass a `submitLabel` such as a translated “Create” or “Save changes” to add a submit button that runs form validation before calling `onFinish`. Both navigation actions use regular buttons. TypeScript consumers can import `EditPageFormCardProps` from the package root.
+
+### MyDatePickerRange
+
+Import `MyDatePickerRange` from the package root and store its `onChange` argument as the next `value`. The component accepts `[start, end]` with Day.js values or `null` at either endpoint. An empty range is `null`, including after the last date is cleared. Omitting `value` displays an empty range. TypeScript consumers can import `MyDateRange` and `MyDatePickerRangeProps` from the same entry point.
+
+```jsx
+import { useState } from 'react';
+import { MyDatePickerRange } from 'my-ui-lib-ubicross';
+
+export default function DateFilter() {
+  const [range, setRange] = useState(null);
+  return <MyDatePickerRange value={range} onChange={setRange} />;
+}
+```
+
+At 768 px and above, the component renders Ant Design's `RangePicker`. Its clear button clears the whole range. Below 768 px, it renders two DatePickers in a wrapping `MyFlex` with an 8 px gap. Each mobile picker has its own clear button. The start can be on or before the end, and the end can be on or after the start. On mobile, these constraints apply alongside the caller's `disabledDate` rule, which receives the opposite endpoint as `info.from` when one is selected.
+
+Override `format` (`DD/MM/YYYY`), `placeholder` (`['From', 'To']`), and `inputReadOnly` (`true`) as needed. Common picker props such as `allowClear`, `disabled`, `size`, `picker`, `minDate`, and `maxDate` apply in both layouts. The props `separator`, `presets`, `ranges`, `order`, `mode`, `pickerValue`, `defaultPickerValue`, `onPickerValueChange`, `onCalendarChange`, `onPanelChange`, and `onOk` apply only to the desktop RangePicker. Both endpoints are always optional, and the range value is controlled by `value`.
 
 ## Layout and typography
 

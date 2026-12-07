@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.14] - 2026-12-07
+
+### Added
+
+- Exported `MyDatePickerRange`, a controlled responsive date range picker, with TypeScript declarations.
+
+### Changed
+
+- Extended `EditPageFormCard` with configurable headings, a loading skeleton, card and form props, and opt-in back, cancel, and submit actions.
+
 ## [1.1.13] - 2026-12-07
 
 ### Added
@@ -27,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The package now requires Ant Design 6.7 or newer.
 - Text, password, number, switch, checkbox, and color picker wrappers forward supported input props to their underlying controls.
+
 ### Removed
 
 - Removed the `MyDefaultPageHeader` export and deleted the unused `MyDefaultPageLayout` and `MyDefaultPageWrapper` components.

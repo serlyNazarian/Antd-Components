@@ -2,14 +2,14 @@
 
 A custom Ant Design component library built with React
 
-## Current release (1.1.13)
+## Current release (1.1.14)
 
-This release adds TypeScript declarations and updates the library for Ant Design 6.7. See the [component catalog](COMPONENTS.md) for the new table, drawer, and form APIs.
+This release adds the responsive `MyDatePickerRange` and expands `EditPageFormCard` with a configurable heading, loading skeleton, and optional form actions. See the [component catalog](COMPONENTS.md) for the full APIs.
 
 ## Installation
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.13
+npm install my-ui-lib-ubicross@1.1.14
 ```
 
 ### Peer Dependencies
@@ -43,6 +43,27 @@ function App() {
       <MyAlert message="Success" type="success" />
       <MyCard title="My Card">Card content here</MyCard>
     </>
+  );
+}
+```
+
+Use the range picker with controlled state and the form card with a submit label:
+
+```jsx
+import { useState } from 'react';
+import { EditPageFormCard, MyDatePickerRange } from 'my-ui-lib-ubicross';
+
+function DateFilter({ onSave }) {
+  const [range, setRange] = useState(null);
+
+  return (
+    <EditPageFormCard
+      title="Date filter"
+      submitLabel="Save changes"
+      onFinish={() => onSave(range)}
+    >
+      <MyDatePickerRange value={range} onChange={setRange} />
+    </EditPageFormCard>
   );
 }
 ```

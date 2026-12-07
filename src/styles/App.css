@@ -26,6 +26,10 @@
   width: 50%;
 }
 
+.max_width_650px {
+  max-width: 650px;
+}
+
 .text_uppercase {
   text-transform: uppercase;
 }
@@ -96,4 +100,10 @@
 
 .loading_icon_spin {
   animation: loading_icon_spin 1s linear infinite;
+}
+
+.ant-typography.edit_page_form_title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
 }

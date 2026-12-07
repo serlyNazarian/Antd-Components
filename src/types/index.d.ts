@@ -15,6 +15,7 @@ import type {
   CheckboxProps,
   ColorPickerProps,
   ConfigProviderProps,
+  DatePicker,
   DividerProps,
   DrawerProps,
   FlexProps,
@@ -44,6 +45,7 @@ import type {
   TooltipProps,
   Typography,
 } from 'antd';
+import type { Dayjs } from 'dayjs';
 import type { LucideIcon, LucideProps } from 'lucide-react';
 import type { LinkProps } from 'react-router-dom';
 
@@ -62,6 +64,16 @@ type Validation = Pick<FormItemProps, 'rules'> & { requiredMessage?: string };
 type TextProps = ComponentProps<typeof Typography.Text> & { bold?: boolean };
 type TextAreaProps = ComponentProps<typeof Input.TextArea>;
 type PasswordProps = ComponentProps<typeof Input.Password>;
+export type MyDateRange = [start: Dayjs | null, end: Dayjs | null] | null;
+export type MyDatePickerRangeProps = Omit<
+  ComponentProps<typeof DatePicker.RangePicker>,
+  'allowEmpty' | 'defaultValue' | 'onChange' | 'ref' | 'value'
+> & {
+  value?: MyDateRange;
+  onChange?: (range: MyDateRange) => void;
+};
+export const MyDatePickerRange: Wrapper<MyDatePickerRangeProps>;
+
 type OtpProps = ComponentProps<typeof Input.OTP>;
 type ButtonOptions = ButtonProps &
   Label & {
@@ -252,7 +264,23 @@ export const Div: RefWrapper<ComponentProps<'div'>, HTMLDivElement>;
 export const MyDivider: Wrapper<DividerProps>;
 export const MyDividerOr: Wrapper<Label>;
 export const MyDividerSmall: Wrapper<DividerProps>;
-export const EditPageFormCard: Wrapper<Children>;
+export type EditPageFormCardProps<Values = unknown> = Omit<
+  FormProps<Values>,
+  'title'
+> & {
+  title?: ReactNode;
+  headerAction?: ReactNode;
+  loading?: boolean;
+  cardProps?: Omit<CardProps, 'children' | 'loading'>;
+  onBack?: ButtonProps['onClick'];
+  backLabel?: string;
+  onCancel?: ButtonProps['onClick'];
+  cancelLabel?: ReactNode;
+  submitLabel?: ReactNode;
+};
+export function EditPageFormCard<Values = unknown>(
+  props: EditPageFormCardProps<Values>
+): ReactElement;
 export const MyDropDown: RefWrapper<
   Children &
     Pick<SpaceProps, 'align' | 'className'> & {

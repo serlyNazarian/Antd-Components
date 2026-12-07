@@ -30,6 +30,8 @@ export { default as CopyableTextBg } from './copyableTextBg/CopyableTextBg';
 
 export { default as MyDataEmpty } from './dataEmpty/MyDataEmpty';
 
+export { default as MyDatePickerRange } from './datePicker/MyDatePickerRange';
+
 export { default as Div } from './div/Div';
 
 export { default as MyDivider } from './divider/MyDivider';
