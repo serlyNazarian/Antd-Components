@@ -1,15 +1,14 @@
 import FormApp from './FormApp';
-import { Typography } from 'antd';
 import MyCard from '../card/MyCard';
 import MyFlex from '../flex/MyFlex';
-import { ChevronLeft } from 'lucide-react';
 import MyButtonMain from '../button/MyButtonMain';
-import MyButtonText from '../button/MyButtonText';
 import MyFlexVertical from '../flex/MyFlexVertical';
+import MyPageHeader from '../pageHeader/MyPageHeader';
 import MyDividerSmall from '../divider/MyDividerSmall';
 import MyButtonSecondary from '../button/MyButtonSecondary';
 
 const EditPageFormCard = ({
+  header,
   loading,
   onBack,
   children,
@@ -32,21 +31,15 @@ const EditPageFormCard = ({
       className={`max_width_650px ${className}`}
     >
       <MyFlexVertical gap={0}>
-        <MyFlex align="center" gap={5} wrap>
-          {onBack && (
-            <MyButtonText
-              title={backLabel}
-              htmlType="button"
-              onClick={onBack}
-              aria-label={backLabel}
-              icon={<ChevronLeft size={18} />}
-            />
-          )}
-          <Typography.Title level={1} className="edit_page_form_title">
-            {title}
-          </Typography.Title>
-          {headerAction}
-        </MyFlex>
+        {header ?? (
+          <MyPageHeader
+            title={title}
+            titleLevel={1}
+            onBack={onBack}
+            backLabel={backLabel}
+            extraRight={headerAction}
+          />
+        )}
         <MyDividerSmall />
         <FormApp {...otherProps}>
           <MyFlexVertical gap={30}>

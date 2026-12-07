@@ -2,14 +2,14 @@
 
 A custom Ant Design component library built with React
 
-## Current release (1.1.14)
+## Current release (1.1.15)
 
-This release adds the responsive `MyDatePickerRange` and expands `EditPageFormCard` with a configurable heading, loading skeleton, and optional form actions. See the [component catalog](COMPONENTS.md) for the full APIs.
+This release gives `EditPageFormCard` the shared `MyPageHeader` layout, including a 40 px minimum height, wrapping content, a padded Back chevron, and an optional custom header. See the [component catalog](COMPONENTS.md) for the full APIs.
 
 ## Installation
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.14
+npm install my-ui-lib-ubicross@1.1.15
 ```
 
 ### Peer Dependencies
@@ -47,18 +47,19 @@ function App() {
 }
 ```
 
-Use the range picker with controlled state and the form card with a submit label:
+Use the range picker with controlled state and the form card with its shared header and a submit label.
 
 ```jsx
 import { useState } from 'react';
 import { EditPageFormCard, MyDatePickerRange } from 'my-ui-lib-ubicross';
 
-function DateFilter({ onSave }) {
+function DateFilter({ onSave, onBack }) {
   const [range, setRange] = useState(null);
 
   return (
     <EditPageFormCard
       title="Date filter"
+      onBack={onBack}
       submitLabel="Save changes"
       onFinish={() => onSave(range)}
     >

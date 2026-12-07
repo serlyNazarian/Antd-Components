@@ -1,3 +1,4 @@
+import { Typography } from 'antd';
 import MyText from '../text/MyText';
 import MyFlex from '../flex/MyFlex';
 import { ChevronLeft } from 'lucide-react';
@@ -10,27 +11,38 @@ const MyPageHeader = ({
   subTitle,
   extraLeft,
   extraRight,
-  fontSize = 20,
+  titleLevel,
+  backLabel = 'Back',
 }) => {
+  const Title = titleLevel == null ? MyTextBold : Typography.Title;
+
   return (
-    <MyFlex align="center" justify="space-between" style={{ height: 40 }}>
-      <MyFlex>
-        <MyFlex align="center">
+    <MyFlex wrap align="center" className="page_header min_height_40">
+      <MyFlex align="center" wrap>
+        <MyFlex align="center" gap={5}>
           {onBack && (
-            <div className="arrow_icon link_cursor">
-              <MyLucideIcon
-                strokeWidth={2}
-                onClick={onBack}
-                icon={ChevronLeft}
-              />
+            <div
+              onClick={onBack}
+              title={backLabel}
+              className="link_cursor padding_10"
+            >
+              <MyLucideIcon strokeWidth={2} icon={ChevronLeft} />
             </div>
           )}
-          {title && <MyTextBold fontSize={fontSize}>{title}</MyTextBold>}
+          {title != null && <Title level={titleLevel}>{title}</Title>}
         </MyFlex>
         {subTitle && <MyText>{subTitle}</MyText>}
-        <MyFlex align="center">{extraLeft}</MyFlex>
+        {extraLeft != null && (
+          <MyFlex align="center" wrap>
+            {extraLeft}
+          </MyFlex>
+        )}
       </MyFlex>
-      <MyFlex align="center">{extraRight}</MyFlex>
+      {extraRight != null && (
+        <MyFlex wrap align="center">
+          {extraRight}
+        </MyFlex>
+      )}
     </MyFlex>
   );
 };

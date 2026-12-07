@@ -63,11 +63,11 @@ Place form-bound controls inside `FormApp` or Ant Design's `Form` and pass a fie
 
 ### EditPageFormCard
 
-`<EditPageFormCard>{fields}</EditPageFormCard>` renders an “Edit Page” heading and a `FormApp`. Set `title` for the visible heading and pass `headerAction` to render a control beside it. Manage the browser tab title in the consuming app.
+`<EditPageFormCard>{fields}</EditPageFormCard>` renders a `MyPageHeader` with “Edit Page” and a `FormApp`. Set `title` for the visible heading and pass `headerAction` to place controls on the right. Use `header={<MyPageHeader title="Custom title" />}` to replace the default header. Manage the browser tab title in the consuming app.
 
 The card defaults to Ant Design's small size and a 650 px maximum width when the shared stylesheet is loaded. Use `cardProps` to pass options such as `size`, `style`, and `className`. Set `loading` to show the card skeleton. Form props such as `form`, `name`, `initialValues`, and `onFinish` pass through to `FormApp`.
 
-Pass `onBack` to show a Back button and `onCancel` to show a Cancel button. Override their labels through `backLabel` and `cancelLabel`. Pass a `submitLabel` such as a translated “Create” or “Save changes” to add a submit button that runs form validation before calling `onFinish`. Both navigation actions use regular buttons. TypeScript consumers can import `EditPageFormCardProps` from the package root.
+Pass `onBack` to show a click-only Back chevron. Set its tooltip with `backLabel`. Pass `onCancel` to show a Cancel button and set its text with `cancelLabel`. Pass a `submitLabel` such as a translated “Create” or “Save changes” to add a submit button that runs form validation before calling `onFinish`. TypeScript consumers can import `EditPageFormCardProps` from the package root.
 
 ### MyDatePickerRange
 
@@ -91,7 +91,7 @@ Override `format` (`DD/MM/YYYY`), `placeholder` (`['From', 'To']`), and `inputRe
 
 | Exports | Use for |
 | --- | --- |
-| `MyPageHeader` | Page headings. |
+| `MyPageHeader` | Page headings with a 40 px minimum height, centered content, and room for titles and actions to wrap. Supports `onBack` and `backLabel` for the optional padded Back chevron, `titleLevel` for heading semantics, and `extraLeft` and `extraRight` for additional content. |
 | `OutsideLayout` | Layout for standalone pages such as sign-in. Pass page content as children and use `isCenter` to center it within the available content area. Children that suspend render nothing until ready. |
 | `MyCard`, `MyCardTransparent` | Cards with standard and transparent styling. |
 | `Div`, `MyFlex`, `MyFlexCenter`, `MyFlexVertical` | Layout containers for alignment and stacking. |

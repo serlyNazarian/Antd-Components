@@ -269,6 +269,7 @@ export type EditPageFormCardProps<Values = unknown> = Omit<
   'title'
 > & {
   title?: ReactNode;
+  header?: ReactNode;
   headerAction?: ReactNode;
   loading?: boolean;
   cardProps?: Omit<CardProps, 'children' | 'loading'>;
@@ -432,7 +433,9 @@ export const MyPageHeader: Wrapper<{
   extraLeft?: ReactNode;
   extraRight?: ReactNode;
   onBack?: MouseEventHandler;
+  backLabel?: string;
   fontSize?: Size;
+  titleLevel?: 1 | 2 | 3 | 4 | 5;
 }>;
 export const MyPopconfirm: Wrapper<PopconfirmProps>;
 export const MySegmented: Wrapper<SegmentedProps>;
