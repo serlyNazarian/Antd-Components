@@ -8,45 +8,66 @@ const InputEmailFormItem = ({
   label,
   suffix,
   readOnly,
+  rules = [],
   placeholder,
   hidden = false,
   required = true,
   bordered = true,
+  requiredMessage,
   allowClear = true,
+  invalidEmailMessage,
+  autoComplete = 'nope',
   classNameInput = UtilString.EMPTY_STRING,
   ...otherProps
 }) => {
   const { t } = useTranslation();
 
-  const rules = useMemo(() => {
+  const labelText = typeof label === 'string' ? label : undefined;
+  const fieldLabel = labelText || placeholder || 'email address';
+
+  const fieldRules = useMemo(() => {
     return [
       {
         required: required && !hidden,
-        message: `${t('WORD_PLEASE_INPUT_YOUR')} ${label || placeholder}`,
+        message:
+          requiredMessage ??
+          `${t('WORD_PLEASE_INPUT_YOUR', { defaultValue: 'Please enter your' })} ${fieldLabel}.`,
       },
       {
         type: 'email',
-        message: `${placeholder || label} ${t('WORD_NOT_VALID_EMAIL')}`,
+        message:
+          invalidEmailMessage ??
+          `${placeholder || fieldLabel} ${t('WORD_NOT_VALID_EMAIL', { defaultValue: 'is not a valid email address' })}.`,
       },
+      ...rules,
     ];
-  }, [hidden, label, placeholder, required, t]);
+  }, [
+    t,
+    rules,
+    hidden,
+    required,
+    fieldLabel,
+    placeholder,
+    requiredMessage,
+    invalidEmailMessage,
+  ]);
 
   return (
     <FormItem
       {...otherProps}
       label={label}
-      rules={rules}
       hidden={hidden}
+      rules={fieldRules}
       required={required}
       placeholder={placeholder}
     >
       <Input
         suffix={suffix}
-        autoComplete="nope"
         readOnly={readOnly}
         allowClear={allowClear}
         className={classNameInput}
-        placeholder={placeholder || label || ''}
+        autoComplete={autoComplete}
+        placeholder={placeholder || labelText || ''}
         variant={!bordered ? 'borderless' : 'outlined'}
       />
     </FormItem>

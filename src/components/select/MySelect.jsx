@@ -3,10 +3,10 @@ import { ChevronDown } from 'lucide-react';
 import MyLucideIcon from '../icon/MyLucideIcon';
 
 const MySelect = ({
-  suffixIcon = <MyLucideIcon icon={ChevronDown} strokeWidth={2} />,
+  suffix = <MyLucideIcon icon={ChevronDown} strokeWidth={2} />,
   ...otherProps
 }) => {
-  return <Select {...otherProps} suffixIcon={suffixIcon} />;
+  return <Select {...otherProps} suffix={suffix} />;
 };
 
 export default MySelect;

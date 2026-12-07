@@ -15,7 +15,7 @@ npm install my-ui-lib-ubicross@1.1.13
 This library requires the following peer dependencies:
 
 - `react` >= 18
-- `antd` >= 5
+- `antd` >= 6.7.0
 - `react-router-dom` ^6 (optional, only if using router-dependent components)
 - `react-i18next` >= 11 (optional, only if using i18n utilities)
 

@@ -1,18 +1,40 @@
-import { forwardRef, useImperativeHandle, useState } from 'react';
 import { Drawer } from 'antd';
 import MyDrawerButtons from './MyDrawerButtons';
 import MyButtonSecondary from '../button/MyButtonSecondary';
+import { forwardRef, useImperativeHandle, useState } from 'react';
 
 const MyDrawer = forwardRef(
-  ({ children, label, formName, icon, loading, ...otherProps }, ref) => {
+  (
+    {
+      open,
+      label,
+      extra,
+      icon,
+      onClose,
+      loading,
+      children,
+      formName,
+      onOpenChange,
+      showTrigger = true,
+      getContainer = false,
+      showFormActions = true,
+      ...otherProps
+    },
+    ref
+  ) => {
     const [visible, setVisible] = useState(false);
 
-    const showDrawer = () => {
-      setVisible(true);
+    const updateOpen = (nextOpen) => {
+      if (open === undefined) setVisible(nextOpen);
+      onOpenChange?.(nextOpen);
     };
 
-    const closeDrawer = () => {
-      setVisible(false);
+    const showDrawer = () => updateOpen(true);
+    const closeDrawer = () => updateOpen(false);
+
+    const handleClose = (event) => {
+      closeDrawer();
+      onClose?.(event);
     };
 
     useImperativeHandle(ref, () => ({
@@ -22,19 +44,25 @@ const MyDrawer = forwardRef(
 
     return (
       <>
-        <MyButtonSecondary
-          icon={icon}
-          label={label}
-          loading={loading}
-          onClick={showDrawer}
-        />
+        {showTrigger && (
+          <MyButtonSecondary
+            icon={icon}
+            label={label}
+            loading={loading}
+            onClick={showDrawer}
+          />
+        )}
         <Drawer
           {...otherProps}
-          open={visible}
-          getContainer={false}
-          onClose={closeDrawer}
+          onClose={handleClose}
+          open={open ?? visible}
+          getContainer={getContainer}
           extra={
-            <MyDrawerButtons closeDrawer={closeDrawer} formName={formName} />
+            extra === undefined && showFormActions ? (
+              <MyDrawerButtons closeDrawer={closeDrawer} formName={formName} />
+            ) : (
+              extra
+            )
           }
         >
           {children}

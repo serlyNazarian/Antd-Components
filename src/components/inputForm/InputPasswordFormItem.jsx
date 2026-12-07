@@ -6,20 +6,28 @@ import { useTranslation } from 'react-i18next';
 const InputPasswordFormItem = ({
   name,
   label,
-  readOnly,
+  rules = [],
   placeholder,
   hidden = false,
   required = true,
+  requiredMessage,
+  complexityMessage,
   allowClear = true,
+  autoComplete = 'nope',
   validateComplexity = true,
+  ...otherProps
 }) => {
   const { t } = useTranslation();
 
-  const rules = useMemo(() => {
+  const fieldRules = useMemo(() => {
     const rulesList = [
       {
         required: required && !hidden,
-        message: `${t('WORD_PLEASE_INPUT_YOUR_PASSWORD')}`,
+        message:
+          requiredMessage ??
+          t('WORD_PLEASE_INPUT_YOUR_PASSWORD', {
+            defaultValue: 'Please enter your password.',
+          }),
       },
     ];
 
@@ -44,20 +52,36 @@ const InputPasswordFormItem = ({
             return Promise.resolve();
           }
 
-          return Promise.reject(new Error(t('WORD_PASSWORD_REQUIREMENTS')));
+          return Promise.reject(
+            new Error(
+              complexityMessage ??
+                t('WORD_PASSWORD_REQUIREMENTS', {
+                  defaultValue:
+                    'Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a special character.',
+                })
+            )
+          );
         },
       });
     }
 
-    return rulesList;
-  }, [hidden, required, validateComplexity, t]);
+    return [...rulesList, ...rules];
+  }, [
+    t,
+    rules,
+    hidden,
+    required,
+    requiredMessage,
+    complexityMessage,
+    validateComplexity,
+  ]);
 
   return (
-    <FormItem name={name} label={label} rules={rules} hidden={hidden}>
+    <FormItem name={name} label={label} rules={fieldRules} hidden={hidden}>
       <Input.Password
-        readOnly={readOnly}
-        autoComplete="nope"
+        {...otherProps}
         allowClear={allowClear}
+        autoComplete={autoComplete}
         placeholder={placeholder || label || ''}
       />
     </FormItem>

@@ -1,42 +1,36 @@
 import { Pagination } from 'antd';
 
 const MyPagination = ({
-  onShowSizeChange,
   onChange,
+  current = 0,
   pageSize = 10,
-  hideOnSinglePage = true,
-  pageSizeOptions = [5, 10, 25, 50, 100, 500],
+  simple = false,
+  onShowSizeChange,
   responsive = true,
+  showLessItems = false,
   showQuickJumper = true,
   showSizeChanger = true,
-  simple = false,
-  showLessItems = false,
-  current = 1,
+  hideOnSinglePage = true,
+  pageSizeOptions = [5, 10, 25, 50, 100, 500],
   size = 'small',
   ...otherProps
 }) => {
   return (
     <Pagination
       {...otherProps}
-      hideOnSinglePage={hideOnSinglePage}
-      pageSizeOptions={pageSizeOptions}
       responsive={responsive}
+      pageSizeOptions={pageSizeOptions}
       showQuickJumper={showQuickJumper}
       showSizeChanger={showSizeChanger}
-      showTotal={(total, range) => {
-        return `${range[1] * range[0]} / ${total}`;
-      }}
+      hideOnSinglePage={hideOnSinglePage}
+      showTotal={(total, [, end]) => `${total > 0 ? end : 0} / ${total}`}
       size={size}
-      simple={simple} // true for mobile
-      showLessItems={showLessItems} // true for mobile
-      current={current + 1}
+      simple={simple}
       pageSize={pageSize}
-      onShowSizeChange={(p, pp) => {
-        onShowSizeChange(p - 1, pp);
-      }}
-      onChange={(p) => {
-        onChange(p - 1);
-      }}
+      current={current + 1}
+      showLessItems={showLessItems}
+      onShowSizeChange={(page, size) => onShowSizeChange?.(page - 1, size)}
+      onChange={(page, size) => onChange?.(page - 1, size)}
     />
   );
 };

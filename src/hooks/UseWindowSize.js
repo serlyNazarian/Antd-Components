@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-const getWindowSize = () => {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+const getWindowSize = (viewport) => {
+  const width = viewport?.innerWidth ?? 0;
+  const height = viewport?.innerHeight ?? 0;
 
   const isWatch = width <= 300;
   const isMobile = width <= 768;
@@ -21,15 +21,16 @@ const getWindowSize = () => {
     isDesktop,
     isBigScreen,
     isSmallScreen: isMobile || isTablet,
-    devicePixelRatio: window.devicePixelRatio || 1,
+    devicePixelRatio: viewport?.devicePixelRatio || 1,
   };
 };
 
 export default function useWindowSize() {
-  const [windowSize, setWindowSize] = useState(getWindowSize);
+  const [windowSize, setWindowSize] = useState(() => getWindowSize(null));
 
   useEffect(() => {
-    const handleResize = () => setWindowSize(getWindowSize());
+    const handleResize = () => setWindowSize(getWindowSize(window));
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);

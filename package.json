@@ -4,18 +4,44 @@
   "description": "My reusable React UI components",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     },
     "./icons": {
-      "import": "./dist/icons.mjs",
-      "require": "./dist/icons.js"
+      "import": {
+        "types": "./dist/icons.d.mts",
+        "default": "./dist/icons.mjs"
+      },
+      "require": {
+        "types": "./dist/icons.d.ts",
+        "default": "./dist/icons.js"
+      }
     },
-    "./styles.css": "./dist/App.css",
+    "./styles.css": {
+      "types": "./dist/App.d.css.ts",
+      "default": "./dist/App.css"
+    },
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "icons": [
+        "dist/icons.d.ts"
+      ],
+      "styles.css": [
+        "dist/App.d.css.ts"
+      ]
+    }
   },
   "files": [
     "dist"
@@ -35,7 +61,7 @@
     "dev": "tsup --watch"
   },
   "peerDependencies": {
-    "antd": ">=5",
+    "antd": ">=6.7.0",
     "react": ">=18",
     "react-i18next": ">=11",
     "react-router-dom": "^6"

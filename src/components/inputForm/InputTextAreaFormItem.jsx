@@ -9,9 +9,6 @@ const { TextArea } = Input;
 const InputTextAreaFormItem = ({
   name,
   label,
-  style,
-  onBlur,
-  readOnly,
   rows = 4,
   placeholder,
   hidden = false,
@@ -21,6 +18,7 @@ const InputTextAreaFormItem = ({
   allowClear = true,
   className = UtilString.EMPTY_STRING,
   classNameInput = UtilString.EMPTY_STRING,
+  ...otherProps
 }) => {
   const { t } = useTranslation();
 
@@ -42,16 +40,14 @@ const InputTextAreaFormItem = ({
       className={className}
     >
       <TextArea
+        autoComplete="nope"
+        variant={bordered ? 'outlined' : 'borderless'}
+        {...otherProps}
+        rows={rows}
+        autoSize={autoSize}
+        allowClear={allowClear}
         className={classNameInput}
         placeholder={placeholder || label || ''}
-        autoComplete="nope"
-        allowClear={allowClear}
-        rows={rows}
-        readOnly={readOnly}
-        variant={!bordered ? 'borderless' : 'outlined'}
-        onBlur={onBlur}
-        autoSize={autoSize}
-        style={style}
       />
     </FormItem>
   );

@@ -110,3 +110,73 @@ export default function SignInPage({ children }) {
 - Import `UtilArray`, `UtilObject`, `UtilGeneral`, `parseServerError`, and `createServerErrorParser` from the package root as needed.
 
 The [component export list](src/components/index.js) is the source of truth for imports. For each component's props and defaults, open its implementation under [`src/components`](src/components).
+
+## Form validation and autocomplete
+
+Pass `autoComplete="email"`, `autoComplete="current-password"`, or `autoComplete="new-password"` to set the attribute on the input. Use `validateComplexity={false}` on `InputPasswordFormItem` for sign-in and current-password fields. Required validation still applies unless `required={false}`.
+
+All three fields accept `requiredMessage` and an array of additional Ant Design `rules`. Use `invalidEmailMessage` on the email field, `complexityMessage` on the password field, and `mismatchMessage` on the confirmation field. The built-in checks run alongside additional rules and use English fallbacks when translations are missing. The confirmation field compares against the field named `password`.
+
+```jsx
+<InputEmailFormItem
+  name="email"
+  label="Work email"
+  autoComplete="email"
+  invalidEmailMessage="Enter a valid work email address."
+  rules={[{ pattern: /@example\.com$/i, message: 'Use your example.com address.' }]}
+/>
+<InputPasswordFormItem
+  name="password"
+  label="Password"
+  autoComplete="current-password"
+  validateComplexity={false}
+/>
+```
+
+## Select suffix
+
+Pass `suffix={<Icon />}` to `MySelect` or `MySelectFormItem` to customize the trailing icon. Pass `suffix={null}` to hide it. The library requires Ant Design 6.7 or newer.
+
+## Table footer and pagination
+
+`MyPagination` uses zero-based `current` and defaults to page `0`. Both `onChange(page, pageSize)` and `onShowSizeChange(page, pageSize)` are optional and receive zero-based page indexes. The count shows the last visible row followed by the total, such as `100 / 120`. A zero-result pager displays `0 / 0` when visible.
+
+`MyTable` also uses zero-based pages and calls `onChangePage(page, pageSize)`. By default it renders its pager in the footer. A truthy `footer` replaces the pager, and `noFooter` hides the entire footer. Use `renderFooter` to arrange pagination alongside a custom count or page-size control. It takes precedence over `footer` and receives `{ rows, total, shown, page, pageSize, pagination }`. Set `showSizeChanger={false}` when you supply your own size control.
+
+```jsx
+<MyTable
+  columns={columns}
+  dataSource={rows}
+  total={total}
+  page={page}
+  pageSize={pageSize}
+  onChangePage={setPage}
+  showSizeChanger={false}
+  renderFooter={({ shown, total, pagination }) => (
+    <MyFlex wrap gap={8} align="center" justify="space-between">
+      <MyText>{shown} / {total}</MyText>
+      <MyFlex wrap gap={8} align="center">
+        {pagination}
+        <MySelect
+          aria-label="Rows per page"
+          value={pageSize}
+          options={pageSizeOptions}
+          onChange={changePageSize}
+        />
+      </MyFlex>
+    </MyFlex>
+  )}
+/>
+```
+
+## Controlled drawers
+
+`MyDrawer` manages its own visibility by default and renders a trigger plus Cancel and Apply actions. Supply `open` and `onOpenChange` to manage visibility from a parent. The trigger, drawer close control, form actions, and the ref methods `showDrawer()` and `closeDrawer()` can request visibility changes. The Drawer close control also calls the supplied Ant Design `onClose` handler.
+
+Use `showTrigger={false}` for an external trigger and `showFormActions={false}` to hide Cancel and Apply. Pass `extra` for custom header actions. The drawer renders inline by default. Pass `getContainer` to choose another mount target.
+
+## Viewport hook and TypeScript
+
+Import `useWindowSize` from `my-ui-lib-ubicross`. It returns `width`, `height`, `devicePixelRatio`, and responsive flags. It initially reports a zero-sized viewport and a pixel ratio of one, then measures on mount and on resize. The width thresholds are 300 for watch, 768 for mobile, 1024 for tablet, 1440 for laptop, and 1920 for desktop. Wider viewports are big screens. `isSmallScreen` includes mobile and tablet.
+
+The root and `my-ui-lib-ubicross/icons` ship TypeScript declarations. Import components and icons directly for prop autocomplete and type checking.

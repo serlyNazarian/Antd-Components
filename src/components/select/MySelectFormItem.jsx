@@ -60,10 +60,8 @@ const MySelectFormItem = ({
         optionLabelProp="label"
         placeholder={placeholder || label || ''}
         showSearch={{
-          filter: (input, option) =>
-            (option?.label ?? '').toLowerCase().includes(input.toLowerCase()),
           optionFilterProp: 'label',
-          onSearch: onSearch,
+          onSearch,
         }}
       />
     </FormItem>

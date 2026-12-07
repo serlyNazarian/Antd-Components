@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
 import { Input } from 'antd';
+import { useMemo } from 'react';
 import FormItem from '../form/FormItem';
 import { useTranslation } from 'react-i18next';
 import { UtilString } from '../../utils/UtilString';
@@ -9,17 +9,16 @@ const InputTextFormItem = ({
   label,
   style,
   onChange,
-  disabled,
   placeholder,
   errorMessage,
   onPressEnter,
   hidden = false,
-  readOnly = false,
   required = false,
-  autoFocus = false,
   allowClear = !required,
   className = UtilString.EMPTY_STRING,
   classNameInput = UtilString.EMPTY_STRING,
+  onKeyDown,
+  ...otherProps
 }) => {
   const { t } = useTranslation();
 
@@ -46,18 +45,19 @@ const InputTextFormItem = ({
       className={className}
     >
       <Input
-        className={classNameInput}
+        {...otherProps}
         style={style}
-        readOnly={readOnly}
-        placeholder={placeholder || label || ''}
+        readOnly={false}
+        autoFocus={false}
         autoComplete="nope"
-        autoFocus={autoFocus}
         allowClear={allowClear}
-        disabled={disabled}
+        className={classNameInput}
+        placeholder={placeholder || label || ''}
         onChange={(e) => {
           onChange && onChange(e.target.value);
         }}
         onKeyDown={(e) => {
+          onKeyDown?.(e);
           if (e.key === 'Enter') {
             onPressEnter && onPressEnter(e.target.value);
           }

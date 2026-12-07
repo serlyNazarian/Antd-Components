@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Exported the server-render-safe `useWindowSize` hook from the package root.
+- Added TypeScript declarations for the root and icons entry points.
+- Added a custom table footer renderer with access to pagination and result counts.
+- Added controlled drawer visibility and options to omit the trigger and form actions.
+
+### Fixed
+
+- Corrected zero-based pagination defaults, visible counts, and page-size callback arguments.
+- Routed autocomplete to email and password inputs and added customizable messages, fallback copy, and additional validation rules.
+- Updated `MySelect` and `MySelectFormItem` to use Ant Design 6.7's `suffix` API.
+
+### Changed
+
+- The package now requires Ant Design 6.7 or newer.
+- Text, password, number, switch, checkbox, and color picker wrappers forward supported input props to their underlying controls.
+
+
 ## [1.1.13] - 2026-12-02
 
 ### Added

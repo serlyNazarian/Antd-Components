@@ -7,12 +7,11 @@ const MySwitchFormItemNumVal = ({
   name,
   label,
   hidden,
-  onChange,
-  disabled,
   required,
   tooltipTitle,
   checkedValue = 1,
   uncheckedValue = 2,
+  ...otherProps
 }) => {
   return (
     <FormItem
@@ -35,7 +34,7 @@ const MySwitchFormItemNumVal = ({
           : null
       }
     >
-      <MySwitch onChange={onChange} disabled={disabled} />
+      <MySwitch {...otherProps} />
     </FormItem>
   );
 };

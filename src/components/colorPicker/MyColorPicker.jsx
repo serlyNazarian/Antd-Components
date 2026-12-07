@@ -7,8 +7,8 @@ const MyColorPicker = ({
   color,
   hidden,
   onChange,
-  disabled = false,
   layout = 'horizontal',
+  ...otherProps
 }) => {
   return (
     <FormItem
@@ -20,8 +20,9 @@ const MyColorPicker = ({
       getValueFromEvent={(_, ee) => ee}
     >
       <ColorPicker
+        {...otherProps}
         value={color}
-        disabled={disabled}
+        disabled={false}
         onChange={(_, ee) => onChange && onChange(ee)}
       />
     </FormItem>

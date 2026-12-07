@@ -6,10 +6,9 @@ import MyLucideIcon from '../icon/MyLucideIcon';
 const MySwitchFormItem = ({
   name,
   label,
-  onChange,
-  disabled,
   required,
   tooltipTitle,
+  ...otherProps
 }) => {
   return (
     <FormItem
@@ -27,7 +26,7 @@ const MySwitchFormItem = ({
           : null
       }
     >
-      <MySwitch onChange={onChange} disabled={disabled} />
+      <MySwitch {...otherProps} />
     </FormItem>
   );
 };

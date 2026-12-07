@@ -8,22 +8,15 @@ const InputNumberFormItem = forwardRef(
   (
     {
       name,
-      suffix,
       label,
-      variant,
       onEscape,
-      onBlur,
-      readOnly,
-      onChange,
       errorMsg,
       placeholder,
-      onPressEnter,
       tooltipTitle,
       classNameInput,
       hidden = false,
       controls = false,
       required = false,
-      autoFocus = false,
       className = UtilString.EMPTY_STRING,
       ...otherProps
     },
@@ -63,18 +56,12 @@ const InputNumberFormItem = forwardRef(
       >
         <InputNumber
           {...otherProps}
+          autoFocus={false}
           ref={refComponent}
+          controls={controls}
           className={`full_width ${classNameInput}`}
           placeholder={placeholder || label || ''}
-          autoFocus={autoFocus}
-          readOnly={readOnly}
           autoComplete="nope"
-          onChange={onChange}
-          onPressEnter={onPressEnter}
-          controls={controls}
-          suffix={suffix}
-          variant={variant}
-          onBlur={onBlur}
           type="number"
           onFocus={() => {
             refComponent?.current?.select();
