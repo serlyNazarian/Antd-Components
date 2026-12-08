@@ -34,8 +34,10 @@ const EditPageFormCard = ({
         {header ?? (
           <MyPageHeader
             title={title}
+            fontSize={18}
             titleLevel={1}
             onBack={onBack}
+            fontWeight={400}
             backLabel={backLabel}
             extraRight={headerAction}
           />

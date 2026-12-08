@@ -435,6 +435,7 @@ export const MyPageHeader: Wrapper<{
   onBack?: MouseEventHandler;
   backLabel?: string;
   fontSize?: Size;
+  fontWeight?: CSSProperties['fontWeight'];
   titleLevel?: 1 | 2 | 3 | 4 | 5;
 }>;
 export const MyPopconfirm: Wrapper<PopconfirmProps>;
@@ -469,7 +470,11 @@ export const MySteps: Wrapper<StepsProps>;
 export const MyTabs: Wrapper<TabsProps>;
 export const MyTabsCard: Wrapper<TabsProps>;
 export const MyTag: Wrapper<TagProps & Label>;
-export const MyText: Wrapper<TextProps>;
+export const MyText: Wrapper<
+  TextProps &
+    Pick<CSSProperties, 'fontSize' | 'fontWeight'> &
+    Pick<ComponentProps<typeof Typography.Title>, 'level'>
+>;
 export const MyTextBold: typeof MyText;
 export const MyTextSecondary: typeof MyText;
 export const MyTextTitle: Wrapper<ComponentProps<typeof Typography.Title>>;

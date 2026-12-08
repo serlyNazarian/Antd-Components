@@ -2,14 +2,14 @@
 
 A custom Ant Design component library built with React
 
-## Current release (1.1.15)
+## Current release (1.1.16)
 
 This release gives `EditPageFormCard` the shared `MyPageHeader` layout, including a 40 px minimum height, wrapping content, a padded Back chevron, and an optional custom header. See the [component catalog](COMPONENTS.md) for the full APIs.
 
 ## Installation
 
 ```bash
-npm install my-ui-lib-ubicross@1.1.15
+npm install my-ui-lib-ubicross@1.1.16
 ```
 
 ### Peer Dependencies

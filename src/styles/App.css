@@ -26,6 +26,14 @@
   padding: 10px;
 }
 
+.page_header_back svg {
+  display: block;
+}
+
+.page_header_title_row > :not(.page_header_back) {
+  margin-block: 0;
+}
+
 .full_width {
   width: 100%;
 }

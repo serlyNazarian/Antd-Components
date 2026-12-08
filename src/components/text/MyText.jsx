@@ -1,10 +1,24 @@
 import { Typography } from 'antd';
 
-const { Text } = Typography;
+const MyText = ({
+  children,
+  bold,
+  strong = bold,
+  level,
+  fontSize,
+  fontWeight,
+  style,
+  ...otherProps
+}) => {
+  const Text = level == null ? Typography.Text : Typography.Title;
 
-const MyText = ({ children, bold, strong = bold, ...otherProps }) => {
   return (
-    <Text {...otherProps} strong={strong}>
+    <Text
+      {...otherProps}
+      level={level ?? undefined}
+      strong={strong}
+      style={{ fontSize, fontWeight, ...style }}
+    >
       {children}
     </Text>
   );
